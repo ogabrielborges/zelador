@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>zelador.me</title>
+
+  <!-- Fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+
+  <!-- CSS Global (reset, variáveis, layout, sidebar, topbar, modais, animações) -->
+  <link rel="stylesheet" href="css/global.css"/>
+
+  <!-- CSS específicos de cada tela (carregados sempre; escopos de classe isolam os estilos) -->
+  <link rel="stylesheet" href="css/monitores.css"/>
+  <link rel="stylesheet" href="css/webhooks.css"/>
+  <link rel="stylesheet" href="css/incidentes.css"/>
+  <link rel="stylesheet" href="css/status.css"/>
+  <link rel="stylesheet" href="css/relatorios.css"/>
+  <link rel="stylesheet" href="css/perfil.css"/>
+
+  <!-- Dependências externas globais -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <link rel="icon" href="/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/img/zelador-favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/img/zelador-favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/zelador-favicon-180.png">
+  <link rel="stylesheet" href="/img/branding.css?v=1">
+</head>
+<body>
+
+<!-- Canvas de partículas de fundo -->
+<canvas id="estrelas"></canvas>
+
+<div class="app">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-ic zelador-brand-mark"><img class="zelador-logo" src="/img/zelador-logo-128.webp" width="32" height="32" alt="" decoding="async"></div>
+      <div class="brand-name">zelador.me</div>
+    </div>
+
+    <!-- Perfil do usuário logado — clicável → abre tela de edição -->
+    <div class="user-profile clicavel" id="user-profile-sidebar"
+         onclick="window.navegarPara && navegarPara('perfil')"
+         title="Editar perfil">
+      <img
+        class="user-avatar"
+        src="https://www.gravatar.com/avatar/?d=identicon&s=64"
+        alt="Avatar"
+        onerror="this.src='https://www.gravatar.com/avatar/?d=identicon&s=64'"
+      />
+      <span class="user-nickname">Carregando…</span>
+	  <!--
+      <svg class="user-profile-edit-hint" width="13" height="13" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+	  -->
+    </div>
+
+    <!-- Navegação principal -->
+    <nav class="nav">
+      <div class="nav-item" data-rota="monitores">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 12h4l3 8 4-16 3 8h4"/>
+        </svg>
+        Monitores
+      </div>
+      <div class="nav-item" data-rota="incidentes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        Incidentes
+      </div>
+      <div class="nav-item" data-rota="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        Página de Status
+      </div>
+      <div class="nav-item" data-rota="webhooks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        Automações
+      </div>
+      <div class="nav-item" data-rota="relatorios">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M3 9h18"/>
+          <path d="M9 21V9"/>
+        </svg>
+        Relatórios
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="#" class="btn-visit-page">
+        Visitar Página
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2 11 13"/>
+          <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+        </svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── ÁREA PRINCIPAL ── -->
+  <main class="main">
+
+    <!-- Topbar fixa — título e controles são preenchidos por cada tela via JS -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="btn-menu-mobile" id="btn-menu-mobile" type="button" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+        <div class="page-title" id="titulo-pagina">Monitores</div>
+      </div>
+      <div class="topbar-right" id="controles-topbar">
+        <!-- Preenchido pelo JS da tela ativa -->
+      </div>
+    </div>
+
+    <!-- Container onde o HTML de cada tela é injetado via Fetch -->
+    <div class="conteudo" id="conteudo"></div>
+
+  </main>
+</div>
+
+<div class="mobile-backdrop" id="mobile-backdrop"></div>
+
+<!-- ── TOAST GLOBAL ── -->
+<div class="toast" id="toastEl"></div>
+
+<!-- ── MODAL ADICIONAR MONITOR ── -->
+<div class="modal-overlay" id="modal-add">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        Adicionar Monitor
+      </h2>
+      <p>Comece a monitorar instantaneamente o tempo de atividade e o desempenho do seu serviço</p>
+    </div>
+    <div class="modal-body">
+      <div class="modal-field">
+        <label>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          Tipo de Monitor
+        </label>
+        <div class="type-grid">
+          <div class="type-opt selected" data-tipo="HTTP/HTTPS">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            HTTP/HTTPS
+          </div>
+          <div class="type-opt" data-tipo="DNS">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            DNS
+          </div>
+          <div class="type-opt" data-tipo="ICMP Ping">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M1.05 12H23"/>
+              <path d="M7 5.5l-4 6.5 4 6.5"/>
+              <path d="M17 5.5l4 6.5-4 6.5"/>
+            </svg>
+            ICMP Ping
+          </div>
+        </div>
+      </div>
+      <div class="modal-field">
+        <label>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M4 7V4h16v3"/>
+            <path d="M9 20h6"/>
+            <path d="M12 4v16"/>
+          </svg>
+          Nome
+        </label>
+        <input type="text" id="add-name" placeholder="Meu Servidor API"/>
+      </div>
+      <div class="modal-field" style="margin-bottom:6px;">
+        <label>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          URL para Monitor
+        </label>
+        <input type="text" id="add-url" placeholder="https://example.com"/>
+      </div>
+      <div class="modal-hint">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px;">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        Verificado a cada minuto · Tempo de resposta rastreado · Atualizações automáticas de status
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="btn-cancelar-add">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+        Cancelar
+      </button>
+      <button class="btn-submit" id="btn-confirmar-add">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Adicionar Monitor
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL EDITAR MONITOR ── -->
+<div class="modal-overlay" id="modal-edit">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+        Editar Monitor
+      </h2>
+      <p>Atualize as configurações deste monitoramento</p>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-id"/>
+      <div class="modal-field">
+        <label>Nome</label>
+        <input type="text" id="edit-name" placeholder="Nome do serviço"/>
+      </div>
+      <div class="modal-field">
+        <label>URL para Monitor</label>
+        <input type="text" id="edit-url" placeholder="https://example.com"/>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="btn-cancelar-edit">Cancelar</button>
+      <button class="btn-submit" id="btn-confirmar-edit">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Salvar Alterações
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL REMOVER MONITOR ── -->
+<div class="modal-overlay" id="modal-delete">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 style="color:#ff6b6b">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M10 11v6"/>
+          <path d="M14 11v6"/>
+          <path d="M9 6V4h6v2"/>
+        </svg>
+        Remover Monitor
+      </h2>
+      <p id="del-desc">Este monitor será removido permanentemente.</p>
+    </div>
+    <div class="modal-body" style="padding-bottom:8px;">
+      <p style="font-size:13.5px;color:var(--text-dim);line-height:1.65;">
+        Todos os dados históricos de uptime e latência associados a este serviço serão excluídos. Esta ação não pode ser desfeita.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <input type="hidden" id="del-id"/>
+      <button class="btn-cancel" id="btn-cancelar-delete">Cancelar</button>
+      <button class="btn-del-confirm" id="btn-confirmar-delete">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+        </svg>
+        Confirmar Remoção
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL REPORTAR / EDITAR INCIDENTE ── -->
+<div class="modal-overlay" id="modal-inc-form">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="inc-form-titulo">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9"  x2="12"    y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Reportar Incidente
+      </h2>
+      <p id="inc-form-subtitulo">Descreva o incidente para exibição na página de status pública.</p>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="inc-form-id"/>
+
+      <!-- Título do incidente -->
+      <div class="modal-field">
+        <label>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/>
+          </svg>
+          Título
+        </label>
+        <input type="text" id="inc-form-titulo-campo" placeholder="Ex: API Gateway — Latência elevada"/>
+      </div>
+
+      <!-- Serviço / monitor afetado -->
+      <div class="modal-field">
+        <label>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 12h4l3 8 4-16 3 8h4"/>
+          </svg>
+          Monitor afetado
+        </label>
+        <select id="inc-form-monitor" class="wh-select">
+          <option value="">Selecione um monitor</option>
+        </select>
+      </div>
+
+      <!-- Severidade + Tipo em grid 2 colunas -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div class="modal-field" style="margin-bottom:0">
+          <label>Severidade</label>
+          <select id="inc-form-severidade" class="wh-select">
+            <option value="critico">🔴 Crítico</option>
+            <option value="alto">🟠 Alto</option>
+            <option value="medio" selected>🟡 Médio</option>
+          </select>
+        </div>
+        <div class="modal-field" style="margin-bottom:0">
+          <label>Tipo</label>
+          <select id="inc-form-tipo" class="wh-select">
+            <option value="ativo">Ativo</option>
+            <option value="resolvido">Resolvido</option>
+            <option value="manutencao">Manutenção</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Descrição -->
+      <div class="modal-field" style="margin-top:14px; margin-bottom:6px;">
+        <label>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="17" y1="10" x2="3" y2="10"/>
+            <line x1="21" y1="6"  x2="3" y2="6"/>
+            <line x1="21" y1="14" x2="3" y2="14"/>
+            <line x1="17" y1="18" x2="3" y2="18"/>
+          </svg>
+          Descrição
+        </label>
+        <textarea id="inc-form-descricao" class="inc-textarea"
+          placeholder="Descreva o impacto, causa identificada e próximos passos..." rows="3"></textarea>
+      </div>
+
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="btn-cancelar-inc-form">Cancelar</button>
+      <button class="btn-submit" id="btn-confirmar-inc-form">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span id="inc-form-btn-label">Reportar</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL EXCLUIR INCIDENTE ── -->
+<div class="modal-overlay" id="modal-inc-delete">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 style="color:#ff6b6b">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+        </svg>
+        Remover Incidente
+      </h2>
+      <p id="inc-delete-desc">Este incidente será removido permanentemente.</p>
+    </div>
+    <div class="modal-body" style="padding-bottom:8px;">
+      <p style="font-size:13.5px;color:var(--texto-dim);line-height:1.65;">
+        O incidente será removido do histórico e da página de status pública. Esta ação não pode ser desfeita.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <input type="hidden" id="inc-delete-id"/>
+      <button class="btn-cancel" id="btn-cancelar-inc-delete">Cancelar</button>
+      <button class="btn-del-confirm" id="btn-confirmar-inc-delete">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+        </svg>
+        Confirmar Remoção
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL EXCLUIR CONTA ── -->
+<div class="modal-overlay" id="modal-excluir-conta">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 style="color:#ff6b6b">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Excluir Conta
+      </h2>
+      <p>Leia atentamente antes de continuar.</p>
+    </div>
+    <div class="modal-body">
+
+      <!-- Bloco LGPD -->
+      <div style="background:rgba(91,106,245,.07);border:1px solid rgba(91,106,245,.2);
+                  border-radius:10px;padding:14px 16px;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;
+                    font-weight:600;color:#8b97f8;margin-bottom:8px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Seus direitos pela LGPD
+        </div>
+        <p style="font-size:12.5px;color:rgba(160,175,220,.75);line-height:1.65;">
+          Em conformidade com a <strong style="color:#a0a9ff;">Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</strong>,
+          você tem direito à exclusão dos seus dados pessoais de nossa plataforma. Ao solicitar a exclusão,
+          removeremos todos os seus dados, monitores, incidentes e configurações de nossos sistemas.
+        </p>
+      </div>
+
+      <p style="font-size:13px;color:rgba(220,200,200,.7);line-height:1.65;margin-bottom:14px;">
+        Para solicitar a exclusão definitiva da sua conta, envie um e-mail a partir do endereço cadastrado
+        (<strong style="color:#e8eeff;" id="modal-excluir-email-usuario">—</strong>) para o nosso time de privacidade:
+      </p>
+
+      <!-- E-mail de contato clicável -->
+      <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);
+                  border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 16px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b97f8"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <a href="mailto:suporte@zelador.me?subject=Solicitação de exclusão de conta — zelador.me"
+           style="font-family:'Space Mono',monospace;font-size:12.5px;color:#8b97f8;
+                  text-decoration:none;font-weight:600;">
+          suporte@zelador.me
+        </a>
+        <button id="btn-copiar-email-exclusao"
+                onclick="copiarEmailExclusao()"
+                style="margin-left:auto;background:none;border:none;color:rgba(160,175,220,.4);
+                       cursor:pointer;padding:2px;transition:color .15s;"
+                title="Copiar e-mail">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+      </div>
+
+      <p style="font-size:11.5px;color:rgba(160,175,220,.4);margin-top:12px;line-height:1.5;">
+        Após recebermos sua solicitação, processaremos a exclusão em até <strong style="color:rgba(160,175,220,.6);">30 dias úteis</strong>,
+        conforme previsto na LGPD. Você receberá uma confirmação por e-mail.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="window.fecharModal('excluir-conta')">Fechar</button>
+      <a href="mailto:suporte@zelador.me?subject=Solicitação de exclusão de conta — zelador.me"
+         style="display:flex;align-items:center;gap:6px;padding:9px 18px;border-radius:9px;
+                border:none;background:rgba(255,69,58,.18);color:var(--vermelho);
+                font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;
+                cursor:pointer;text-decoration:none;border:1px solid rgba(255,69,58,.3);
+                transition:background .18s;"
+         onmouseover="this.style.background='rgba(255,69,58,.28)'"
+         onmouseout="this.style.background='rgba(255,69,58,.18)'">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        Enviar solicitação
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCRIPTS ── -->
+<!-- global.js deve vir antes para registrar partículas, gravatar e toast -->
+<script src="js/backend-config.js" defer></script>
+<script src="js/global.js" defer></script>
+<!-- Módulos de tela — carregados mas NÃO executados automaticamente -->
+<script src="js/monitores.js" defer></script>
+<script src="js/webhooks.js" defer></script>
+<script src="js/incidentes.js" defer></script>
+<script src="js/status.js" defer></script>
+<script src="js/relatorios.js" defer></script>
+<script src="js/perfil.js" defer></script>
+<!-- navegacao.js por último: depende dos módulos acima estarem definidos -->
+<script src="js/navegacao.js" defer></script>
+
+<script>
+/* Copiar e-mail de exclusão — inline pois é simples e único */
+function copiarEmailExclusao() {
+  navigator.clipboard.writeText('suporte@zelador.me').then(() => {
+    window.mostrarToast?.('E-mail copiado');
+  });
+}
+</script>
+
+</body>
+</html>
+

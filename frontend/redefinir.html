@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zelador.me - Redefinir senha</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/redefinir.css" />
+  <link rel="icon" href="/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/img/zelador-favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/img/zelador-favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/zelador-favicon-180.png">
+  <link rel="stylesheet" href="/img/branding.css?v=1">
+</head>
+<body>
+  <canvas id="estrelas-auth"></canvas>
+
+  <div class="auth-cenario redefinir-cenario">
+    <div class="auth-card redefinir-card">
+      <div class="auth-marca">
+        <div class="auth-marca-ic zelador-brand-mark"><img class="zelador-logo" src="/img/zelador-logo-128.webp" width="32" height="32" alt="" decoding="async"></div>
+        <span class="auth-marca-nome">zelador.me</span>
+      </div>
+
+      <div class="redefinir-topo">
+        <a class="redefinir-voltar" href="auth.html">Voltar ao login</a>
+        <div class="auth-titulo">Criar nova senha</div>
+        <div class="auth-subtitulo" id="redefinir-subtitulo">
+          Estamos validando seu link para liberar a troca de senha.
+        </div>
+      </div>
+
+      <div class="auth-mensagem info" id="msg-redefinir">
+        <span>Validando link...</span>
+      </div>
+
+      <form id="form-redefinir" class="redefinir-form" onsubmit="return false;">
+        <div class="auth-grupo">
+          <label class="auth-label" for="nova-senha">Nova senha</label>
+          <div class="auth-input-wrap">
+            <input class="auth-input" type="password" id="nova-senha" placeholder="Min. 8 caracteres" autocomplete="new-password" />
+            <button class="auth-toggle-senha" type="button" id="btn-toggle-nova" tabindex="-1">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="senha-forca-wrap" id="senha-forca-wrap" style="display:none;">
+          <div class="senha-forca-label">
+            <span class="senha-forca-texto" id="senha-forca-texto"></span>
+          </div>
+          <div class="senha-forca-barra-bg">
+            <div class="senha-forca-barra" id="senha-forca-barra"></div>
+          </div>
+          <div class="senha-forca-reqs">
+            <span class="senha-req" id="req-tamanho">8+ chars</span>
+            <span class="senha-req" id="req-letra">Letra</span>
+            <span class="senha-req" id="req-numero">Numero</span>
+            <span class="senha-req" id="req-especial">Simbolo</span>
+          </div>
+        </div>
+
+        <div class="auth-grupo">
+          <label class="auth-label" for="confirmar-senha">Confirmar nova senha</label>
+          <div class="auth-input-wrap">
+            <input class="auth-input" type="password" id="confirmar-senha" placeholder="Repita a nova senha" autocomplete="new-password" />
+            <button class="auth-toggle-senha" type="button" id="btn-toggle-confirmar" tabindex="-1">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="auth-btn-principal" id="btn-redefinir" type="button">
+          Redefinir senha
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/backend-config.js"></script>
+  <script src="js/redefinir.js"></script>
+</body>
+</html>
+

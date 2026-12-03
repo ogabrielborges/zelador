@@ -1,0 +1,102 @@
+<!--
+  /telas/webhooks.html
+  HTML parcial da tela de Automações.
+  Injetado via fetch() dentro de <div class="conteudo"> pelo navegacao.js.
+  Toda a lógica interativa está em js/webhooks.js (iniciarWebhooks).
+-->
+
+<div class="webhooks-scroll">
+  <div class="wh-secao">
+    <div class="wh-card wh-card--intro">
+      <div class="wh-card-titulo">Automações por Webhook</div>
+      <p class="wh-card-dica">
+        Envie eventos do painel para Slack, Discord, n8n, Make, Webhook.site ou qualquer endpoint HTTP
+        que aceite requisições <code>POST</code> em JSON.
+      </p>
+    </div>
+  </div>
+
+  <div class="wh-secao">
+    <div class="sec-head">
+      Automações
+      <small id="contagem-webhooks">0 configuradas</small>
+    </div>
+
+    <div id="lista-webhooks" class="wh-webhooks-lista"></div>
+
+    <button class="wh-btn-adicionar-wh" id="btn-adicionar-webhook">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      Adicionar Automação
+    </button>
+  </div>
+
+  <div class="wh-form-novo" id="form-novo-webhook" style="display:none;">
+    <div class="sec-head">Nova Automação</div>
+    <div class="wh-card">
+      <div class="wh-form-grid">
+        <div class="modal-field">
+          <label>URL de Destino</label>
+          <input type="url" id="wh-input-url" placeholder="https://hooks.exemplo.com/zelador"/>
+        </div>
+        <div class="modal-field">
+          <label>Eventos Disparados</label>
+          <div class="wh-multi-dropdown-host" id="wh-eventos-dropdown-host"></div>
+          <small class="wh-ajuda-campo">Você pode marcar um ou mais eventos.</small>
+        </div>
+      </div>
+
+      <div class="wh-form-grid wh-form-grid--filters">
+        <div class="modal-field">
+          <label>Monitores Vinculados</label>
+          <div class="wh-multi-dropdown-host" id="wh-monitor-dropdown-host"></div>
+          <small class="wh-ajuda-campo">Se nada for marcado, a automação vale para todos os monitores.</small>
+        </div>
+      </div>
+
+      <div class="modal-field wh-form-json">
+        <div class="wh-label-row">
+          <label>JSON Personalizado</label>
+          <button type="button" class="wh-btn-ajuda" id="btn-wh-placeholders" aria-label="Ver placeholders disponíveis">?</button>
+        </div>
+        <textarea id="wh-input-custom-payload" class="wh-json-textarea" spellcheck="false" placeholder='Deixe vazio para usar o payload padrão. Exemplo: {&#10;  "evento": "{{event}}",&#10;  "monitor": "{{data.monitor.nome}}",&#10;  "status": "{{data.monitor.status}}"&#10;}'></textarea>
+        <small class="wh-ajuda-campo">Se o campo ficar vazio, o webhook usa o JSON padrão automaticamente.</small>
+      </div>
+
+      <div class="wh-form-acoes">
+        <button class="btn-cancel" id="btn-cancelar-wh">Cancelar</button>
+        <button class="btn-submit" id="btn-salvar-wh">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Salvar Automação
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wh-secao">
+    <div class="sec-head">Log de Disparos <small>Últimos 10 eventos</small></div>
+    <div id="log-disparos" class="wh-log-lista"></div>
+  </div>
+</div>
+
+<div class="wh-modal" id="wh-modal-placeholders">
+  <div class="wh-modal-card">
+    <div class="wh-modal-topo">
+      <div>
+        <strong>Placeholders do JSON</strong>
+        <p>Use estes atalhos dentro do JSON personalizado para montar o retorno do webhook.</p>
+      </div>
+      <button type="button" class="wh-btn-icone" id="btn-fechar-placeholders" data-close-placeholders aria-label="Fechar ajuda">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="wh-placeholders-lista" id="wh-placeholders-lista"></div>
+  </div>
+</div>

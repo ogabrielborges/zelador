@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Página Pública • zelador.me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="/css/status-page.css"/>
+  <script src="/js/backend-config.js" defer></script>
+  <script src="/js/status-history.js" defer></script>
+  <script src="/js/status-page.js" defer></script>
+  <link rel="icon" href="/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/img/zelador-favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/img/zelador-favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/zelador-favicon-180.png">
+  <link rel="stylesheet" href="/img/branding.css?v=1">
+  <link rel="stylesheet" href="/img/brand-animation.css?v=2">
+  <script src="/img/brand-animation.js?v=1" defer></script>
+</head>
+<body>
+  <div class="status-public-bg"></div>
+  <main class="status-public-shell">
+    <section class="status-public-topbar">
+      <div class="status-public-brand status-public-brand-animated">
+        <div data-zelador-animation="status">
+          <img src="/img/zelador-logo-128.webp" width="32" height="32" alt="">
+          <strong>zelador.me</strong>
+        </div>
+        <div class="status-public-brand-copy">
+          <span>Página pública de status</span>
+        </div>
+      </div>
+      <div class="status-public-chip" id="status-public-chip">Monitoramento ao vivo</div>
+    </section>
+
+    <section class="status-hero-card" id="status-hero-card">
+      <div class="status-hero-brand">
+        <div class="status-logo-wrap" id="status-logo-wrap">
+          <img decoding="async" id="status-logo" alt="Logo da página"/>
+          <div class="status-logo-fallback" id="status-logo-fallback"><img class="zelador-logo" src="/img/zelador-logo-256.webp" alt="Zelador" decoding="async"></div>
+        </div>
+        <div>
+          <p class="status-kicker">Página Pública</p>
+          <h1 class="status-title" id="status-title">Carregando status...</h1>
+          <p class="status-subtitle" id="status-subtitle">Buscando informações públicas dos serviços.</p>
+        </div>
+      </div>
+
+      <div class="status-hero-summary">
+        <div class="status-overall" id="status-overall-badge">Aguardando</div>
+        <div class="status-updated">Última atualização: <strong id="status-updated-at">--</strong></div>
+        <div class="status-actions" id="status-actions"></div>
+      </div>
+    </section>
+
+    <section class="status-grid" id="status-summary-grid">
+      <article class="status-summary-card">
+        <span>Total</span>
+        <strong id="sum-total">0</strong>
+      </article>
+      <article class="status-summary-card ok">
+        <span>Online</span>
+        <strong id="sum-online">0</strong>
+      </article>
+      <article class="status-summary-card warn">
+        <span>Lento</span>
+        <strong id="sum-warning">0</strong>
+      </article>
+      <article class="status-summary-card down">
+        <span>Offline</span>
+        <strong id="sum-offline">0</strong>
+      </article>
+    </section>
+
+    <section class="status-section">
+      <div class="status-section-head">
+        <h2>Serviços</h2>
+        <span id="status-services-count">0 monitorados</span>
+      </div>
+      <div class="status-services-list" id="status-services-list"></div>
+    </section>
+
+    <section class="status-section" id="status-incidents-section">
+      <div class="status-section-head">
+        <h2>Incidentes</h2>
+        <span id="status-incidents-count">0 registros</span>
+      </div>
+      <div class="status-incidents-list" id="status-incidents-list"></div>
+    </section>
+
+    <footer class="status-footer" id="status-footer">
+      <div class="status-footer-copy">
+        <strong id="status-footer-title">Status</strong>
+        <span id="status-footer-note">Monitoramento público hospedado no zelador.me.</span>
+      </div>
+      <div class="status-footer-links" id="status-footer-links"></div>
+    </footer>
+  </main>
+</body>
+</html>
+
+

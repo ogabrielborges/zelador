@@ -1,0 +1,121 @@
+<!--
+  /telas/incidentes.html
+  HTML parcial da tela de Incidentes.
+  Injetado via fetch() em <div class="conteudo"> pelo navegacao.js.
+  - O topbar (título + botão Reportar) vem do shell via topbarIncidentes()
+  - Todo o conteúdo das seções é renderizado por js/incidentes.js
+  - Contém apenas a estrutura de containers + barra de filtros estática
+-->
+
+<div class="inc-scroll" id="inc-scroll">
+
+  <!-- ── BARRA DE FILTROS ── -->
+  <div class="inc-filtros" id="inc-filtros">
+
+    <div class="inc-filtros-grupo">
+
+      <!-- Filtro por status -->
+      <div class="inc-filtro-dropdown" id="filtro-status-wrap">
+        <button class="inc-filtro-btn" id="btn-filtro-status" data-filtro="status">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Status
+          <svg class="inc-filtro-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="inc-filtro-menu" id="menu-filtro-status">
+          <div class="inc-filtro-opt ativo" data-valor="todos">Todos</div>
+          <div class="inc-filtro-opt" data-valor="ativo">
+            <span class="inc-filtro-dot vermelho"></span>Ativo
+          </div>
+          <div class="inc-filtro-opt" data-valor="resolvido">
+            <span class="inc-filtro-dot verde"></span>Resolvido
+          </div>
+          <div class="inc-filtro-opt" data-valor="manutencao">
+            <span class="inc-filtro-dot azul"></span>Manutenção
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtro por monitor -->
+      <div class="inc-filtro-dropdown" id="filtro-monitor-wrap">
+        <button class="inc-filtro-btn" id="btn-filtro-monitor" data-filtro="monitor">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M3 12h4l3 8 4-16 3 8h4"/>
+          </svg>
+          Monitor
+          <svg class="inc-filtro-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="inc-filtro-menu" id="menu-filtro-monitor">
+          <!-- Preenchido dinamicamente por js/incidentes.js -->
+        </div>
+      </div>
+
+      <!-- Filtro por período -->
+      <div class="inc-filtro-dropdown" id="filtro-data-wrap">
+        <button class="inc-filtro-btn" id="btn-filtro-data" data-filtro="data">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8"  y1="2" x2="8"  y2="6"/>
+            <line x1="3"  y1="10" x2="21" y2="10"/>
+          </svg>
+          Período
+          <svg class="inc-filtro-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="inc-filtro-menu" id="menu-filtro-data">
+          <div class="inc-filtro-opt ativo" data-valor="todos">Todo o histórico</div>
+          <div class="inc-filtro-opt" data-valor="7d">Últimos 7 dias</div>
+          <div class="inc-filtro-opt" data-valor="30d">Últimos 30 dias</div>
+          <div class="inc-filtro-opt" data-valor="90d">Últimos 90 dias</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Contagem de resultados + botão limpar -->
+    <div class="inc-filtros-direita">
+      <span class="inc-filtros-contagem" id="inc-filtros-contagem"></span>
+      <button class="inc-filtros-limpar" id="btn-limpar-filtros" style="display:none">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6"  y1="6" x2="18" y2="18"/>
+        </svg>
+        Limpar filtros
+      </button>
+    </div>
+
+  </div>
+  <!-- /inc-filtros -->
+
+  <!-- ── ALERTAS ATIVOS ── -->
+  <div class="inc-secao" id="secao-ativos">
+    <div class="sec-head">
+      Alertas Ativos
+      <small id="contagem-ativos">0 em andamento</small>
+    </div>
+    <div class="inc-active-lista" id="lista-ativos">
+      <!-- Renderizado por js/incidentes.js -->
+    </div>
+  </div>
+
+  <!-- ── HISTÓRICO ── -->
+  <div class="inc-secao" id="secao-historico">
+    <div class="sec-head">
+      Histórico
+      <small id="contagem-historico"></small>
+    </div>
+    <div class="timeline" id="timeline-historico">
+      <!-- Renderizado por js/incidentes.js -->
+    </div>
+  </div>
+
+</div>
+<!-- /inc-scroll -->

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>zelador.me — Entrar</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/auth.css"/>
+  <link rel="icon" href="/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/img/zelador-favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="/img/zelador-favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/zelador-favicon-180.png">
+  <link rel="stylesheet" href="/img/branding.css?v=1">
+  <link rel="stylesheet" href="/img/brand-animation.css?v=1">
+  <script src="/img/brand-animation.js?v=1" defer></script>
+</head>
+<body>
+
+<canvas id="estrelas-auth"></canvas>
+
+<div class="auth-cenario">
+  <div class="auth-card" id="auth-card">
+
+    <!-- Marca (sempre visível) -->
+    <div class="auth-marca" data-zelador-animation="login">
+      <div class="auth-marca-ic zelador-brand-mark"><img class="zelador-logo" src="/img/zelador-logo-128.webp" width="32" height="32" alt="" decoding="async"></div>
+      <span class="auth-marca-nome">zelador.me</span>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         PAINEL: LOGIN
+         ══════════════════════════════════════════ -->
+    <div class="auth-painel" id="painel-login">
+      <div class="auth-titulo">Bem-vindo de volta</div>
+      <div class="auth-subtitulo">Entre na sua conta para continuar</div>
+
+      <div class="auth-grupo">
+        <label class="auth-label" for="login-email">E-mail</label>
+        <input class="auth-input sem-icone" type="email" id="login-email"
+               placeholder="seuemail@empresa.com" autocomplete="email"/>
+      </div>
+
+      <div class="auth-grupo" style="margin-top:12px;">
+        <label class="auth-label" for="login-senha">
+          Senha
+          <button class="auth-label-link" type="button"
+                  onclick="alternarPainel('recuperar')">Esqueceu a senha?</button>
+        </label>
+        <div class="auth-input-wrap">
+          <input class="auth-input" type="password" id="login-senha"
+                 placeholder="••••••••" autocomplete="current-password"/>
+          <button class="auth-toggle-senha" type="button"
+                  onclick="alternarSenha('login-senha', this)" tabindex="-1">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-mensagem" id="msg-login" style="margin-top:12px;"></div>
+
+      <button class="auth-btn-principal" style="margin-top:20px;"
+              id="btn-entrar" onclick="submeterLogin()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+          <polyline points="10 17 15 12 10 7"/>
+          <line x1="15" y1="12" x2="3" y2="12"/>
+        </svg>
+        Entrar
+      </button>
+
+      <div class="auth-link-alterar">
+        Não tem uma conta?
+        <button onclick="alternarPainel('cadastro')">Criar conta</button>
+      </div>
+    </div>
+    <!-- /painel-login -->
+
+    <!-- ══════════════════════════════════════════
+         PAINEL: CADASTRO (grid 2 colunas)
+         ══════════════════════════════════════════ -->
+    <div class="auth-painel" id="painel-cadastro">
+      <div class="auth-titulo">Criar conta</div>
+      <div class="auth-subtitulo">Preencha os dados para começar a monitorar</div>
+
+      <div class="cad-grid">
+
+        <!-- COLUNA ESQUERDA: dados pessoais e senha -->
+        <div class="auth-col">
+          <div class="auth-col-titulo">Dados da conta</div>
+
+          <div class="auth-grupo">
+            <label class="auth-label" for="cad-nome">Nome Completo</label>
+            <input class="auth-input sem-icone" type="text" id="cad-nome"
+                   placeholder="Gabriel Borges" autocomplete="name"/>
+          </div>
+
+          <div class="auth-grupo">
+            <label class="auth-label" for="cad-apelido">
+              Apelido
+              <span style="color:var(--text-muted);font-weight:400;font-size:11px;margin-left:4px;">(no painel)</span>
+            </label>
+            <input class="auth-input sem-icone" type="text" id="cad-apelido"
+                   placeholder="gabriel" autocomplete="nickname"/>
+          </div>
+
+          <div class="auth-grupo">
+            <label class="auth-label" for="cad-email">E-mail</label>
+            <input class="auth-input sem-icone" type="email" id="cad-email"
+                   placeholder="seuemail@empresa.com" autocomplete="email"/>
+          </div>
+
+          <div class="auth-grupo">
+            <label class="auth-label" for="cad-senha">Senha</label>
+            <div class="auth-input-wrap">
+              <input class="auth-input" type="password" id="cad-senha"
+                     placeholder="Mín. 8 caracteres" autocomplete="new-password"
+                     oninput="avaliarSenha(this.value)"/>
+              <button class="auth-toggle-senha" type="button"
+                      onclick="alternarSenha('cad-senha', this)" tabindex="-1">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <div class="senha-forca-wrap" id="senha-forca-wrap" style="display:none;">
+              <div class="senha-forca-label">
+                <span class="senha-forca-texto" id="senha-forca-texto"></span>
+              </div>
+              <div class="senha-forca-barra-bg">
+                <div class="senha-forca-barra" id="senha-forca-barra"></div>
+              </div>
+              <div class="senha-forca-reqs">
+                <span class="senha-req" id="req-tamanho">8+ chars</span>
+                <span class="senha-req" id="req-letra">Letra</span>
+                <span class="senha-req" id="req-numero">Número</span>
+                <span class="senha-req" id="req-especial">Símbolo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-grupo">
+            <label class="auth-label" for="cad-confirmar">Confirmar Senha</label>
+            <div class="auth-input-wrap">
+              <input class="auth-input" type="password" id="cad-confirmar"
+                     placeholder="Repita a senha" autocomplete="new-password"
+                     oninput="verificarConfirmacao()"/>
+              <button class="auth-toggle-senha" type="button"
+                      onclick="alternarSenha('cad-confirmar', this)" tabindex="-1">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- /col esquerda -->
+
+        <!-- Divisor vertical -->
+        <div class="cad-divisor-v"></div>
+
+        <!-- COLUNA DIREITA: termos, botão e sociais -->
+        <div class="auth-col">
+          <div class="auth-col-titulo">Termos e acesso</div>
+
+          <!-- Termos -->
+          <div class="auth-termos-lista">
+
+            <!-- Termos de Uso -->
+            <div class="auth-termo-row">
+              <div class="auth-checkbox" id="checkbox-uso"
+                   onclick="clicarCheckbox('uso')">
+                <svg class="auth-checkbox-check" width="10" height="10" viewBox="0 0 12 12"
+                     fill="none" stroke="#fff" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="2 6 5 9 10 3"/>
+                </svg>
+              </div>
+              <span class="auth-termo-texto">
+                Li e aceito os
+                <span class="auth-termo-link"
+                      onclick="abrirTermosLeitura('uso'); event.stopPropagation();">
+                  Termos de Uso
+                </span>
+              </span>
+            </div>
+
+            <!-- Termo de Responsabilidade -->
+            <div class="auth-termo-row">
+              <div class="auth-checkbox" id="checkbox-resp"
+                   onclick="clicarCheckbox('resp')">
+                <svg class="auth-checkbox-check" width="10" height="10" viewBox="0 0 12 12"
+                     fill="none" stroke="#fff" stroke-width="2.5"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="2 6 5 9 10 3"/>
+                </svg>
+              </div>
+              <span class="auth-termo-texto">
+                Li e aceito o
+                <span class="auth-termo-link"
+                      onclick="abrirTermosLeitura('resp'); event.stopPropagation();">
+                  Termo de Responsabilidade
+                </span>
+              </span>
+            </div>
+
+          </div>
+
+          <div class="auth-mensagem" id="msg-cadastro"></div>
+
+          <button class="auth-btn-principal" id="btn-cadastrar"
+                  onclick="submeterCadastro()" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="8.5" cy="7" r="4"/>
+              <line x1="20" y1="8" x2="20" y2="14"/>
+              <line x1="23" y1="11" x2="17" y2="11"/>
+            </svg>
+            Criar Conta
+          </button>
+
+      <div class="auth-link-alterar">
+            Já tem uma conta?
+            <button onclick="alternarPainel('login')">Entrar</button>
+          </div>
+        </div>
+        <!-- /col direita -->
+
+      </div>
+      <!-- /cad-grid -->
+    </div>
+    <!-- /painel-cadastro -->
+
+    <!-- ══════════════════════════════════════════
+         PAINEL: RECUPERAR SENHA
+         ══════════════════════════════════════════ -->
+    <div class="auth-painel" id="painel-recuperar">
+
+      <button class="auth-btn-voltar" onclick="alternarPainel('login')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Voltar ao login
+      </button>
+
+      <div class="auth-titulo">Esqueceu sua senha?</div>
+      <div class="auth-subtitulo">
+        Informe seu e-mail e enviaremos um link para você criar uma nova senha.
+      </div>
+
+      <div class="auth-grupo">
+        <label class="auth-label" for="rec-email">E-mail cadastrado</label>
+        <input class="auth-input sem-icone" type="email" id="rec-email"
+               placeholder="seuemail@empresa.com" autocomplete="email"/>
+      </div>
+
+      <div class="auth-mensagem" id="msg-recuperar" style="margin-top:12px;"></div>
+
+      <button class="auth-btn-principal" style="margin-top:20px;"
+              id="btn-recuperar" onclick="submeterRecuperacao()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        Enviar link de redefinição
+      </button>
+
+      <div class="auth-link-alterar">
+        Lembrou a senha?
+        <button onclick="alternarPainel('login')">Voltar ao login</button>
+      </div>
+
+    </div>
+    <!-- /painel-recuperar -->
+
+  </div>
+  <!-- /auth-card -->
+</div>
+<!-- /auth-cenario -->
+
+<!-- ══════════════════════════════════════════════════
+     MODAL DE TERMOS (único, reutilizado para uso e resp)
+     ══════════════════════════════════════════════════ -->
+<div class="termos-overlay" id="modal-termos">
+  <div class="termos-modal">
+
+    <div class="termos-header">
+      <div class="termos-header-icone" id="termos-icone">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+      </div>
+      <h2 id="termos-titulo-modal">Termos de Uso</h2>
+      <span class="termos-modo-badge leitura" id="termos-modo-badge">Leitura</span>
+    </div>
+
+    <div class="termos-progresso-leitura">
+      <div class="termos-progresso-barra" id="termos-progresso-barra"></div>
+    </div>
+
+    <div class="termos-corpo" id="termos-corpo-conteudo"
+         onscroll="verificarLeitura()">
+      <!-- Conteúdo injetado pelo JS conforme o tipo -->
+    </div>
+
+    <div class="termos-footer" id="termos-footer">
+      <div class="termos-aviso-leitura" id="termos-aviso-leitura">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        Role até o final para concordar
+      </div>
+      <div style="display:flex;gap:8px;" id="termos-botoes">
+        <button class="termos-btn-cancelar" id="termos-btn-cancelar"
+                onclick="fecharTermos()">Cancelar</button>
+        <button class="termos-btn-concordar" id="termos-btn-concordar"
+                disabled onclick="concordarTermos()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Concordo
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/backend-config.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

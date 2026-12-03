@@ -1,0 +1,312 @@
+<!--
+  /telas/monitores.html
+  HTML parcial da tela de Monitores.
+  Este arquivo NÃO é uma página completa — ele é injetado via fetch()
+  dentro de <div class="conteudo"> pelo navegacao.js.
+  Não deve conter <html>, <head>, <body> nem <script>.
+  Toda a lógica JS está em js/monitores.js (função iniciarMonitores).
+-->
+
+<!-- Hero card: resumo global do estado dos serviços -->
+<div class="hero-card">
+  <div class="hero-dot" id="hero-dot"></div>
+  <div class="hero-text">
+    <div class="hero-title">
+      Sistemas <span id="hero-status-texto" class="ok">totalmente operantes</span>
+    </div>
+    <div class="hero-badges">
+      <span class="badge badge-up"   id="badge-online"  style="display:none"></span>
+      <span class="badge badge-warn" id="badge-aviso"   style="display:none"></span>
+      <span class="badge badge-down" id="badge-offline" style="display:none"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Área de scroll da tela -->
+<div class="conteudo-scroll">
+
+  <!-- Barras de uptime por serviço -->
+  <div style="margin-bottom:22px; margin-top:6px;">
+    <div class="sec-head">
+      Tempo de Funcionamento
+      <small>Últimos 30 dias</small>
+    </div>
+    <div class="bar-legend">
+      <div class="leg-item">
+        <div class="leg-dot" style="background:rgba(52,216,99,.55)"></div>
+        Uptime &gt; 70%
+      </div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background:rgba(255,204,0,.6)"></div>
+        Uptime 1–70%
+      </div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background:rgba(255,69,58,.65)"></div>
+        Uptime 0%
+      </div>
+      <div class="leg-item">
+        <div class="leg-dot" style="background:rgba(60,60,60,.7)"></div>
+        Sem dados
+      </div>
+    </div>
+    <div id="lista-servicos"></div>
+  </div>
+
+  <!-- Grid de estatísticas globais -->
+  <div style="margin-bottom:22px;">
+    <div class="sec-head">Tempo de Atividade Geral</div>
+    <div class="stats-grid" id="grid-stats"></div>
+  </div>
+
+  <!-- Log de incidentes -->
+  <div>
+    <div class="sec-head">Log de Incidentes</div>
+    <div id="log-incidentes"></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     MODAL: ADICIONAR MONITOR
+     Injetado na página pelo roteador junto com monitores.html.
+     Controlado por js/monitores.js (função iniciarModalAdd).
+══════════════════════════════════════════════════════════ -->
+<div class="add-modal-backdrop" id="add-modal-backdrop" aria-hidden="true">
+  <div class="add-modal" id="add-modal" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+
+    <!-- Cabeçalho -->
+    <div class="add-modal-header">
+      <div class="add-modal-title-row">
+        <div class="add-modal-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3 8 4-16 3 8h4"/>
+          </svg>
+        </div>
+        <h2 class="add-modal-title" id="add-modal-title">Novo Monitor</h2>
+      </div>
+
+      <!-- Seletor de tipo -->
+      <div class="tipo-tabs" id="tipo-tabs" role="tablist">
+        <button class="tipo-tab ativo" data-tipo="HTTP" role="tab" aria-selected="true">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          HTTP/Site
+        </button>
+        <button class="tipo-tab" data-tipo="ICMP" role="tab" aria-selected="false">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          ICMP Ping
+        </button>
+        <button class="tipo-tab" data-tipo="CRON" role="tab" aria-selected="false">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Cron Job
+        </button>
+      </div>
+    </div>
+
+    <!-- Corpo com scroll -->
+    <div class="add-modal-body" id="add-modal-body">
+
+      <!-- ── CAMPOS COMUNS ─────────────────────── -->
+      <div class="add-field-group" id="campo-nome-wrap">
+        <label class="add-label" for="add-name">Nome do Monitor</label>
+        <input class="add-input" id="add-name" type="text" placeholder="Ex: API de Pagamento" autocomplete="off" />
+      </div>
+
+      <!-- ── SEÇÃO HTTP ────────────────────────── -->
+      <div id="secao-http">
+        <div class="add-field-group">
+          <label class="add-label" for="add-url-http">URL</label>
+          <input class="add-input" id="add-url-http" type="url" placeholder="https://exemplo.com" autocomplete="off" />
+        </div>
+
+        <!-- Avançado: accordion colapsável -->
+        <div class="avancado-wrap" id="avancado-wrap">
+          <button class="avancado-toggle" id="avancado-toggle" type="button" aria-expanded="false">
+            <svg class="avancado-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <span>Avançado</span>
+          </button>
+          <div class="avancado-body" id="avancado-body">
+            <div class="avancado-inner">
+
+              <!-- Método HTTP -->
+              <div class="add-field-group">
+                <label class="add-label">Método HTTP</label>
+                <div class="toggle-group" id="toggle-metodo">
+                  <button class="toggle-btn ativo" data-val="HEAD">HEAD</button>
+                  <button class="toggle-btn" data-val="GET">GET</button>
+                  <button class="toggle-btn" data-val="POST">POST</button>
+                </div>
+              </div>
+
+              <!-- Linha: timeout + SSL -->
+              <div class="add-row-2">
+                <div class="add-field-group">
+                  <label class="add-label" for="add-timeout-http">Timeout (ms)</label>
+                  <input class="add-input" id="add-timeout-http" type="number" placeholder="30000" min="500" max="120000" />
+                </div>
+                <div class="add-field-group add-field-group--center">
+                  <label class="add-label">Verificar SSL</label>
+                  <label class="add-toggle-wrap">
+                    <input type="checkbox" id="add-ssl-check" checked />
+                    <span class="add-toggle"></span>
+                    <span class="add-toggle-label">Marca offline se inválido ou expirado</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Códigos de status -->
+              <div class="add-field-group">
+                <label class="add-label">
+                  Códigos HTTP aceitos como uptime
+                  <span class="add-label-hint">Espaço ou vírgula para separar</span>
+                </label>
+                <div class="status-codes-wrap" id="status-codes-wrap">
+                  <span class="status-code-tag" data-code="200">200 <button class="sc-remove" aria-label="remover">×</button></span>
+                  <span class="status-code-tag" data-code="201">201 <button class="sc-remove" aria-label="remover">×</button></span>
+                  <span class="status-code-tag" data-code="301">301 <button class="sc-remove" aria-label="remover">×</button></span>
+                  <span class="status-code-tag" data-code="302">302 <button class="sc-remove" aria-label="remover">×</button></span>
+                  <input class="sc-input" id="sc-input" type="text" placeholder="+ código" maxlength="3" />
+                </div>
+              </div>
+
+              <!-- Autenticação: toggle-group estilo -->
+              <div class="add-field-group">
+                <label class="add-label">Tipo de Autenticação</label>
+                <div class="toggle-group toggle-group--auth" id="toggle-auth-tipo">
+                  <button class="toggle-btn ativo" data-val="NONE">Nenhuma</button>
+                  <button class="toggle-btn" data-val="BEARER">Bearer</button>
+                  <button class="toggle-btn" data-val="BASIC">Basic</button>
+                  <button class="toggle-btn" data-val="DIGEST">Digest</button>
+                </div>
+                <!-- Campo oculto para compatibilidade com lógica JS existente -->
+                <select id="add-auth-tipo" style="display:none">
+                  <option value="NONE">Nenhuma</option>
+                  <option value="BEARER">Bearer Token</option>
+                  <option value="BASIC">Basic Auth</option>
+                  <option value="DIGEST">Digest Auth</option>
+                </select>
+              </div>
+
+              <!-- Campos dinâmicos de auth -->
+              <div id="auth-campos" style="display:none">
+                <!-- Bearer -->
+                <div id="auth-bearer" class="add-field-group" style="display:none">
+                  <label class="add-label" for="add-bearer-token">Token</label>
+                  <input class="add-input add-input--mono" id="add-bearer-token" type="text" placeholder="eyJhbGciOiJIUzI1NiIs..." autocomplete="off" />
+                </div>
+                <!-- Basic / Digest -->
+                <div id="auth-userpass" class="add-row-2" style="display:none">
+                  <div class="add-field-group">
+                    <label class="add-label" for="add-auth-user">Usuário</label>
+                    <input class="add-input" id="add-auth-user" type="text" autocomplete="off" />
+                  </div>
+                  <div class="add-field-group">
+                    <label class="add-label" for="add-auth-pass">Senha</label>
+                    <input class="add-input add-input--mono" id="add-auth-pass" type="password" autocomplete="new-password" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Corpo da requisição (visível apenas em POST) -->
+              <div id="corpo-req-wrap" class="add-field-group" style="display:none">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                  <label class="add-label" style="margin:0" for="add-req-body">Corpo da Requisição</label>
+                  <label class="add-toggle-wrap add-toggle-wrap--inline">
+                    <input type="checkbox" id="add-send-json" />
+                    <span class="add-toggle add-toggle--sm"></span>
+                    <span class="add-toggle-label">Enviar como JSON</span>
+                  </label>
+                </div>
+                <textarea class="add-textarea" id="add-req-body" placeholder='{"chave": "valor"}' rows="4"></textarea>
+              </div>
+
+              <!-- Headers da requisição -->
+              <div class="add-field-group" style="margin-bottom:4px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <label class="add-label" style="margin:0">Headers da Requisição</label>
+                  <button class="add-btn-ghost" id="btn-add-header" type="button">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Adicionar header
+                  </button>
+                </div>
+                <div id="headers-lista">
+                  <div class="header-row-labels">
+                    <span>Nome do Header</span>
+                    <span>Valor</span>
+                    <span></span>
+                  </div>
+                  <!-- Linha padrão fixa (não pode ser removida) -->
+                  <div class="header-row header-row--fixed" data-hid="0">
+                    <input class="header-input" type="text" placeholder="Content-Type" autocomplete="off" data-role="hname" />
+                    <input class="header-input" type="text" placeholder="application/json" autocomplete="off" data-role="hval" />
+                    <span class="header-remove-placeholder"></span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- /secao-http -->
+
+      <!-- ── SEÇÃO ICMP ────────────────────────── -->
+      <div id="secao-icmp" style="display:none">
+        <div class="add-field-group">
+          <label class="add-label" for="add-icmp-host">IP ou Domínio</label>
+          <input class="add-input add-input--mono" id="add-icmp-host" type="text" placeholder="192.168.1.1 ou servidor.com" autocomplete="off" />
+        </div>
+        <div class="add-field-group">
+          <label class="add-label" for="add-timeout-icmp">Timeout (ms)</label>
+          <input class="add-input" id="add-timeout-icmp" type="number" placeholder="5000" min="500" max="60000" />
+        </div>
+      </div>
+      <!-- /secao-icmp -->
+
+      <!-- ── SEÇÃO CRON ────────────────────────── -->
+      <div id="secao-cron" style="display:none">
+        <!-- Nome + botão gerar URL (já no campo-nome-wrap acima, mas aqui fica o botão inline) -->
+        <div id="cron-url-wrap" class="add-field-group" style="display:none">
+          <label class="add-label">URL do Heartbeat</label>
+          <div class="cron-url-display">
+            <span class="cron-url-text" id="cron-url-text">—</span>
+            <button class="add-btn-ghost add-btn-ghost--copy" id="btn-copy-cron-url" type="button" title="Copiar URL">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copiar
+            </button>
+          </div>
+          <div class="add-field-hint">Esta URL já está ativa — configure seu cron para chamá-la a cada execução.</div>
+          <div class="cron-expiry-warn" id="cron-expiry-warn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>URL expira em <strong id="cron-expiry-countdown">15:00</strong> — crie o monitor antes do prazo.</span>
+          </div>
+        </div>
+
+        <div class="add-field-group">
+          <label class="add-label" for="add-cron-graca">
+            Período de Carência
+            <span class="add-label-hint">em minutos</span>
+          </label>
+          <input class="add-input" id="add-cron-graca" type="number" placeholder="5" min="1" max="1440" />
+          <div class="add-field-hint">Aguarda este tempo além do intervalo esperado antes de alertar.</div>
+        </div>
+      </div>
+      <!-- /secao-cron -->
+
+    </div>
+    <!-- /add-modal-body -->
+
+    <!-- Rodapé de ações -->
+    <div class="add-modal-footer">
+      <button class="add-footer-btn add-footer-btn--cancel" id="btn-add-cancelar" type="button">Cancelar</button>
+      <button class="add-footer-btn add-footer-btn--test" id="btn-add-testar" type="button">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Testar
+      </button>
+      <button class="add-footer-btn add-footer-btn--create" id="btn-add-criar" type="button">
+        Criar Monitor
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,35 @@
+﻿.redefinir-cenario {
+  min-height: 100vh;
+}
+
+.redefinir-card {
+  width: min(100%, 560px);
+}
+
+.redefinir-topo {
+  margin-bottom: 18px;
+}
+
+.redefinir-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.redefinir-voltar:hover {
+  color: var(--text);
+}
+
+.redefinir-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.redefinir-form[aria-busy="true"] {
+  opacity: 0.8;
+}

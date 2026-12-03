@@ -1,0 +1,56 @@
+services:
+  db:
+    image: mariadb:lts
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-zelador}
+      MARIADB_USER: ${DB_USER:-zelador}
+      MARIADB_PASSWORD: ${DB_PASS:-zelador_pass}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS:-zelador_root_pass}
+      TZ: ${TZ:-America/Sao_Paulo}
+    volumes:
+      - zelador_db_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  zelador:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${ZELADOR_PORT:-8080}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      TZ: ${TZ:-America/Sao_Paulo}
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-zelador}
+      DB_USER: ${DB_USER:-zelador}
+      DB_PASS: ${DB_PASS:-zelador_pass}
+      JWT_SECRET: ${JWT_SECRET:-troque-esta-chave-jwt-em-producao}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      AUTO_VERIFY_EMAIL: ${AUTO_VERIFY_EMAIL:-true}
+      NETWORK_ALLOWED_PRIVATE_HOSTS: ${NETWORK_ALLOWED_PRIVATE_HOSTS:-}
+      MONITOR_CONCURRENCY: ${MONITOR_CONCURRENCY:-5}
+      SMTP_SERVICE: ${SMTP_SERVICE:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-Zelador}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-}
+
+volumes:
+  zelador_db_data:

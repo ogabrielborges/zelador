@@ -1,0 +1,624 @@
+/* ============================================================
+   /css/status.css
+   Estilos exclusivos da tela de configuração da Página de Status.
+   Depende das variáveis definidas em global.css.
+   ============================================================ */
+
+/* ── SCROLL INTERNO ─────────────────────────────────────────── */
+.status-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 28px 32px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.08) transparent;
+}
+.status-scroll::-webkit-scrollbar { width: 4px; }
+.status-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,.1);
+  border-radius: 4px;
+}
+
+/* ── GRID PRINCIPAL ─────────────────────────────────────────── */
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+/* ── CARDS DE CONFIGURAÇÃO ──────────────────────────────────── */
+.config-card {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+.config-card:last-child { margin-bottom: 0; }
+
+.config-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #dde6ff;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.config-title svg {
+  color: var(--roxo);
+  opacity: .8;
+  flex-shrink: 0;
+}
+
+/* ── GRIDS DE LINHA ─────────────────────────────────────────── */
+/* Nome + Cor da Marca na mesma linha: campo principal + campo fixo */
+.grid-row-auto {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+/* Link de Suporte + Exibir Histórico lado a lado */
+.grid-row-half {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+/* ── GRUPOS DE FORMULÁRIO ───────────────────────────────────── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.form-group:last-child { margin-bottom: 0; }
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(180,195,240,.7);
+  margin-bottom: 8px;
+}
+
+/* ── INPUTS E SELECTS ───────────────────────────────────────── */
+/* height: 42px + box-sizing: border-box garante alinhamento perfeito
+   com o color-picker e outros elementos de 42px na mesma linha */
+.form-input,
+.form-select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 9px;
+  color: #e8eeff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color .18s, background .18s, opacity .3s;
+}
+.form-input:focus,
+.form-select:focus {
+  border-color: rgba(91,106,245,.6);
+  background: rgba(255,255,255,.05);
+}
+.form-input::placeholder { color: rgba(130,145,190,.4); }
+
+.form-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 92px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 9px;
+  color: #e8eeff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.6;
+  outline: none;
+  resize: vertical;
+  transition: border-color .18s, background .18s;
+}
+.form-textarea:focus {
+  border-color: rgba(91,106,245,.6);
+  background: rgba(255,255,255,.05);
+}
+.form-textarea::placeholder { color: rgba(130,145,190,.4); }
+
+/* Select com seta customizada */
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a0afdc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+  cursor: pointer;
+}
+.form-select option {
+  background: #0d1230;
+  color: #e8eeff;
+}
+
+/* ── INPUT COM PREFIXO ──────────────────────────────────────── */
+/* Usado no campo de subdomínio: [ zelador.me/ | suaempresa ] */
+.input-with-prefix {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 42px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 9px;
+  overflow: hidden;
+  transition: border-color .18s;
+}
+.input-with-prefix:focus-within {
+  border-color: rgba(91,106,245,.6);
+}
+.input-prefix {
+  padding: 0 0 0 14px;
+  color: var(--texto-dim);
+  font-size: 13.5px;
+  user-select: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+/* O input filho herda a altura do container */
+.input-with-prefix .form-input {
+  border: none;
+  background: transparent;
+  padding-left: 6px;
+  height: 100%;
+  flex: 1;
+}
+.input-with-prefix .form-input:focus { background: transparent; }
+
+/* ── COLOR PICKER CUSTOMIZADO ───────────────────────────────── */
+/* Exatamente 42px × 42px para alinhar com .form-input na mesma linha */
+.color-picker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+}
+.color-picker {
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  cursor: pointer;
+  padding: 0;
+  background: transparent;
+  margin: 0;
+  flex-shrink: 0;
+}
+.color-picker::-webkit-color-swatch-wrapper {
+  padding: 0;
+  margin: 0;
+  border-radius: 9px;
+}
+.color-picker::-webkit-color-swatch {
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 9px;
+  box-sizing: border-box;
+}
+.color-picker-hex {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: #dde6ff;
+  user-select: none;
+}
+
+/* ── ABAS INTERNAS (SEGMENTED CONTROL) ─────────────────────── */
+/* Usadas para alternar entre "Arquivo" e "URL da Imagem" */
+.segmented-control {
+  display: flex;
+  background: rgba(0,0,0,.2);
+  border-radius: 9px;
+  padding: 4px;
+  border: 1px solid rgba(255,255,255,.06);
+  margin-bottom: 12px;
+}
+.seg-btn {
+  flex: 1;
+  text-align: center;
+  padding: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto-dim);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background .2s, color .2s, box-shadow .2s;
+  user-select: none;
+}
+.seg-btn.active {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+
+/* ── SEÇÃO DE LOGO ──────────────────────────────────────────── */
+.logo-section {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.logo-inputs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Zona de upload (arraste e solte) — exatamente 114px de altura */
+.upload-zone {
+  box-sizing: border-box;
+  border: 1px dashed rgba(255,255,255,.2);
+  border-radius: 10px;
+  background: rgba(255,255,255,.02);
+  padding: 18px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 114px;
+}
+.upload-zone:hover {
+  border-color: var(--roxo);
+  background: rgba(91,106,245,.05);
+}
+.upload-zone svg {
+  color: var(--texto-dim);
+  transition: color .2s;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+.upload-zone:hover svg { color: var(--roxo); }
+.upload-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #dde6ff;
+}
+.upload-title span {
+  color: var(--roxo);
+  font-weight: 600;
+}
+.upload-desc {
+  font-size: 10.5px;
+  color: rgba(180,195,240,.5);
+}
+
+/* Painel do input de URL — mesma altura da upload-zone (114px) */
+.logo-url-wrap {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  height: 114px;
+  gap: 8px;
+}
+.logo-url-hint {
+  font-size: 11px;
+  color: rgba(180,195,240,.6);
+  line-height: 1.5;
+  padding-left: 4px;
+}
+.logo-url-hint strong { color: rgba(180,195,240,.9); }
+
+/* Caixa de preview: quadrado fixo 114px × 114px */
+.logo-preview-box {
+  width: 114px;
+  height: 114px;
+  flex-shrink: 0;
+  background: rgba(255,255,255,.02);
+  border: 1px dashed rgba(255,255,255,.15);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.logo-preview-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  position: relative;
+  z-index: 2;
+}
+.logo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--texto-dim);
+  font-size: 11px;
+  gap: 6px;
+  z-index: 1;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* ── RADIO CARDS (DOMÍNIO) ──────────────────────────────────── */
+.radio-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.r-card {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  transition: background .2s, border-color .2s, box-shadow .2s;
+  user-select: none;
+}
+.r-card:hover {
+  background: rgba(255,255,255,.05);
+  border-color: rgba(255,255,255,.15);
+}
+.r-card.active {
+  background: rgba(91,106,245,.1);
+  border-color: rgba(91,106,245,.5);
+  box-shadow: 0 4px 12px rgba(91,106,245,.15);
+}
+.r-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--texto-dim);
+  transition: color .2s;
+  margin-top: 2px;
+}
+.r-card.active .r-icon { color: var(--roxo); }
+.r-content strong {
+  display: block;
+  font-size: 13.5px;
+  color: #dde6ff;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.r-content span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--texto-dim);
+  line-height: 1.4;
+}
+
+/* ── CAIXA DE INFORMAÇÃO (CNAME) ────────────────────────────── */
+.info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 11.5px;
+  color: rgba(180,195,240,.7);
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  line-height: 1.55;
+}
+.info-box svg { flex-shrink: 0; margin-top: 1px; }
+.info-box code {
+  background: rgba(0,0,0,.3);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #a0a9ff;
+  font-weight: 700;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+}
+
+/* ── LISTA DE TOGGLES (SERVIÇOS VISÍVEIS) ───────────────────── */
+.toggle-list {
+  display: flex;
+  flex-direction: column;
+}
+.toggle-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.toggle-item:first-child { padding-top: 0; }
+.toggle-item:last-child  { border-bottom: none; padding-bottom: 0; }
+
+.toggle-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toggle-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.toggle-dot.up   { background: var(--verde);  box-shadow: 0 0 8px rgba(52,216,99,.5); }
+.toggle-dot.info { background: var(--roxo);   box-shadow: 0 0 8px rgba(91,106,245,.5); }
+
+.toggle-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #dde6ff;
+}
+.toggle-desc {
+  font-size: 11.5px;
+  color: var(--texto-dim);
+  margin-top: 3px;
+}
+
+/* Switch (toggle nativo) em CSS puro */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: rgba(255,255,255,.1);
+  border-radius: 22px;
+  transition: background .3s;
+}
+.slider::before {
+  position: absolute;
+  content: '';
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+  box-shadow: 0 2px 4px rgba(0,0,0,.2);
+}
+.switch input:checked + .slider           { background: var(--verde); }
+.switch input:checked + .slider::before  { transform: translateX(18px); }
+.switch input:disabled + .slider         { opacity: .5; cursor: not-allowed; }
+
+/* ── REDES SOCIAIS ──────────────────────────────────────────── */
+.social-desc {
+  font-size: 12px;
+  color: var(--texto-dim);
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+.social-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.social-row:last-child { margin-bottom: 0; }
+
+/* Botão quadrado 38×38 com cor ativa */
+.social-toggle {
+  box-sizing: border-box;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: rgba(91,106,245,.15);
+  border: 1px solid rgba(91,106,245,.3);
+  color: #8b97f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  outline: none;
+  transition: background .3s cubic-bezier(.34,1.56,.64,1),
+              border-color .3s,
+              color .3s,
+              transform .2s cubic-bezier(.34,1.56,.64,1);
+}
+.social-toggle svg {
+  width: 16px;
+  height: 16px;
+  transition: opacity .3s;
+}
+.social-toggle:hover {
+  background: rgba(91,106,245,.25);
+  transform: scale(1.06);
+}
+
+/* Estado inativo: perde a cor, fica semitransparente */
+.social-toggle.inactive {
+  background: rgba(255,255,255,.02);
+  border-color: rgba(255,255,255,.05);
+  color: rgba(255,255,255,.2);
+}
+.social-toggle.inactive:hover {
+  background: rgba(255,255,255,.05);
+  color: rgba(255,255,255,.4);
+  transform: scale(1.04);
+}
+
+/* Input ao lado do botão social — altura 38px alinhada ao botão */
+.social-row .form-input {
+  height: 38px;
+  font-size: 13px;
+}
+/* Quando inativo: opacidade reduzida + bloqueio de interação */
+.social-row .form-input.social-input-inativo {
+  opacity: .3;
+  pointer-events: none;
+}
+
+/* ── BOTÕES DO TOPBAR DESTA TELA ────────────────────────────── */
+/* btn-submit e btn-logout já vêm do global.css;
+   redeclaramos apenas o que é específico desta tela */
+.status-btn-salvar {
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: none;
+  background: var(--roxo);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .18s, transform .18s, box-shadow .18s;
+  box-shadow: 0 4px 14px rgba(91,106,245,.3);
+}
+.status-btn-salvar:hover {
+  background: #7080ff;
+  transform: scale(1.03);
+  box-shadow: 0 6px 20px rgba(91,106,245,.45);
+}
+.status-btn-salvar:active { transform: scale(.97); }
+
+/* ── RESPONSIVIDADE ─────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .page-grid         { grid-template-columns: 1fr; }
+  .grid-row-auto     { grid-template-columns: 1fr; gap: 12px; align-items: stretch; }
+  .grid-row-half     { grid-template-columns: 1fr; gap: 12px; align-items: stretch; }
+  .radio-cards       { grid-template-columns: 1fr; }
+  .logo-section      { flex-direction: column; }
+  .logo-preview-box  { width: 100%; height: 120px; }
+}
+@media (max-width: 700px) {
+  .status-scroll { padding: 14px 16px 24px; }
+}

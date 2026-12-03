@@ -1,0 +1,237 @@
+﻿<!--
+  /telas/status.html
+  HTML parcial da tela de configuração da Página de Status.
+  Injetado via fetch() em <div class="conteudo"> pelo navegacao.js.
+  Não contém <html>, <head>, <body>, sidebar ou scripts globais.
+-->
+
+<div class="status-scroll" id="status-scroll">
+  <div class="page-grid">
+    <div>
+      <div class="config-card">
+        <div class="config-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+          Identidade e Aparência
+        </div>
+
+        <div class="grid-row-auto">
+          <div class="form-group">
+            <label class="form-label">Nome da Página</label>
+            <input type="text" class="form-input" id="status-nome" value="" placeholder="Ex: Status da Empresa"/>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" style="text-align:center;">Cor da Marca</label>
+            <div class="color-picker-wrap">
+              <input type="color" class="color-picker" id="status-cor" value="#5b6af5" oninput="document.getElementById('status-cor-hex').textContent = this.value"/>
+              <span class="color-picker-hex" id="status-cor-hex">#5b6af5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label">Descrição da Página</label>
+          <textarea class="form-textarea" id="status-descricao" placeholder="Ex: Acompanhe em tempo real a saúde dos serviços e incidentes públicos da sua operação."></textarea>
+        </div>
+
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label">Logo da Empresa</label>
+
+          <div class="segmented-control">
+            <div class="seg-btn active" id="btn-logo-arquivo" onclick="toggleLogoType('arquivo')">Arquivo</div>
+            <div class="seg-btn" id="btn-logo-url" onclick="toggleLogoType('url')">URL da Imagem</div>
+          </div>
+
+          <div class="logo-section">
+            <div class="logo-inputs">
+              <div class="upload-zone" id="wrap-logo-arquivo" onclick="document.getElementById('logo-file-input').click()">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <div class="upload-title">
+                  <span>Clique</span> ou arraste o arquivo
+                </div>
+                <div class="upload-desc">Máx 2MB. Recomendado 512x512px.</div>
+                <input type="file" id="logo-file-input" style="display:none;" accept="image/png,image/jpeg,image/svg+xml,image/webp" onchange="previewLocalLogo(this)"/>
+              </div>
+
+              <div class="logo-url-wrap" id="wrap-logo-url">
+                <input type="url" id="logo-url-input" class="form-input" placeholder="https://site.com/logo.png" oninput="previewUrlLogo(this.value)"/>
+                <div class="logo-url-hint">
+                  Cole a URL da imagem acima e pré-visualize ao lado.<br>
+                  <strong>Recomendações:</strong><br>
+                  — Formato 512x512 (proporção 1:1)<br>
+                  — Até 2MB em PNG sem fundo
+                </div>
+              </div>
+            </div>
+
+            <div class="logo-preview-box">
+              <div class="logo-placeholder" id="logo-placeholder">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                Sem Imagem
+              </div>
+              <img id="logo-preview-img" style="display:none;" src="" alt="Preview"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-row-half" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label">Link de Suporte</label>
+            <input type="url" class="form-input" id="status-link-suporte" value="" placeholder="https://"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Histórico Exibido</label>
+            <select class="form-select" id="status-historico-dias">
+              <option value="30">Últimos 30 dias</option>
+              <option value="60">Últimos 60 dias</option>
+              <option value="90">Últimos 90 dias</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-card">
+        <div class="config-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Links do Rodapé e Comunidade
+        </div>
+        <p class="social-desc">
+          Estes links aparecerão no rodapé da sua página pública. Clique no ícone colorido ao lado de cada link para ocultá-lo ou exibi-lo.
+        </p>
+
+        <div class="social-row">
+          <button class="social-toggle" title="Ocultar/Mostrar link" onclick="toggleSocial(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </button>
+          <div class="form-group" style="flex:1;margin:0;">
+            <input type="url" class="form-input" placeholder="https://instagram.com/suaempresa"/>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <button class="social-toggle" title="Ocultar/Mostrar link" onclick="toggleSocial(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </button>
+          <div class="form-group" style="flex:1;margin:0;">
+            <input type="url" class="form-input" placeholder="https://seusite.com"/>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <button class="social-toggle" title="Ocultar/Mostrar link" onclick="toggleSocial(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+            </svg>
+          </button>
+          <div class="form-group" style="flex:1;margin:0;">
+            <input type="url" class="form-input" placeholder="https://github.com/suaempresa"/>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="config-card" style="margin-bottom:20px;">
+        <div class="config-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          Serviços Visíveis
+        </div>
+        <p style="font-size:12.5px;color:var(--texto-dim);margin-bottom:18px;line-height:1.5;">
+          Escolha quais monitores devem aparecer publicamente na sua Página de Status.
+        </p>
+
+        <div class="toggle-list" id="status-servicos-lista">
+          <div class="info-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <span>Carregando monitores cadastrados...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-card">
+        <div class="config-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+          Endereço da Página
+        </div>
+
+        <div class="radio-cards">
+          <div class="r-card active" id="btn-subdominio" onclick="toggleDomain('subdominio')">
+            <svg class="r-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+            <div class="r-content">
+              <strong>Subdomínio</strong>
+              <span>painel.zelador.me</span>
+            </div>
+          </div>
+
+          <div class="r-card" id="btn-personalizado" onclick="toggleDomain('personalizado')">
+            <svg class="r-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <div class="r-content">
+              <strong>Personalizado</strong>
+              <span>Ex: status.suaempresa.com</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" id="wrap-subdominio" style="margin-bottom:0;">
+          <div class="input-with-prefix">
+            <span class="input-prefix">painel.zelador.me/</span>
+            <input type="text" class="form-input" id="status-slug" value="" placeholder="suaempresa"/>
+          </div>
+        </div>
+
+        <div class="form-group" id="wrap-personalizado" style="display:none;margin-bottom:0;">
+          <input type="text" class="form-input" id="status-dominio" placeholder="status.suaempresa.com.br"/>
+          <div class="info-box" style="margin-top:12px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <span>
+              Crie um registro CNAME no seu provedor de DNS apontando o seu domínio para <code>cname.zelador.me</code>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
